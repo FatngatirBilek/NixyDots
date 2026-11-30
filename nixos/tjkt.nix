@@ -33,7 +33,9 @@
     jetbrains-toolbox
     python3
     platformio
+    bruno
     mosquitto
+    arduino-ide
   ];
 
   # Winbox setup
