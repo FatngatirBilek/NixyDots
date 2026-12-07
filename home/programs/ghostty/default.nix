@@ -4,8 +4,8 @@
   ...
 }: {
   programs.ghostty = {
-    enable = false;
-    package = inputs.ghostty.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    enable = true;
+    package = pkgs.ghostty;
     settings = {
       command = "zsh";
 

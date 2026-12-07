@@ -221,7 +221,7 @@
           -- BINDINGS
           -- ────────────────────────────────────────────────────────────────────
           local mainMod  = "SUPER"
-          local terminal = "wezterm"
+          local terminal = "ghostty"
           local fileManager = "nautilus"
           local menu     = "wofi --show drun"
 
