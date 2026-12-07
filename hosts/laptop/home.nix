@@ -35,6 +35,8 @@
     ../../home/programs/helium
     # Hyprland window manager + quickshell shell
     ../../home/programs/hypr
+    # Niri window manager + Pond interface
+    ../../home/programs/niri
 
     # Scripts
     ../../home/scripts # All scripts

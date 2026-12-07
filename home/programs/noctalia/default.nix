@@ -33,4 +33,7 @@
       };
     };
   };
+
+  # Only run Noctalia in Hyprland so Niri (`niri-session`) uses Pond Shell cleanly
+  systemd.user.services.noctalia.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
 }

@@ -84,6 +84,16 @@
       url = "github:FatngatirBilek/linux-sense-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    pond-interface = {
+      url = "github:bflycomputer/pond-interface";
+      flake = false;
+    };
+
+    niri = {
+      url = "github:sodiboo/niri-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {
@@ -120,6 +130,7 @@
 
           inputs.nix-index-database.nixosModules.nix-index
           inputs.linux-sense.nixosModules.default
+          inputs.niri.nixosModules.niri
           ./hosts/laptop/configuration.nix
         ];
       };
@@ -149,6 +160,7 @@
           inputs.lanzaboote.nixosModules.lanzaboote
 
           inputs.nix-index-database.nixosModules.nix-index
+          inputs.niri.nixosModules.niri
           ./hosts/desktop/configuration.nix
         ];
       };

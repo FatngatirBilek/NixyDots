@@ -30,6 +30,7 @@
     ../../nixos/fcitx.nix
     ../../nixos/overrides.nix
     ../../nixos/hyprland.nix
+    ../../nixos/niri.nix
     ../../nixos/ollama.nix
     # ../../nixos/tabletdriver.nix
     # ../../nixos/greeter.nix
