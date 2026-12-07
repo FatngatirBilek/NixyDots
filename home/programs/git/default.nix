@@ -1,7 +1,13 @@
-{config, ...}: let
+{
+  config,
+  pkgs,
+  ...
+}: let
   username = config.var.git.username;
   email = config.var.git.email;
 in {
+  home.packages = [pkgs.gh];
+
   programs.git = {
     enable = true;
     signing = {
