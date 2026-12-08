@@ -207,7 +207,26 @@
           ];
         };
       };
+      # On-demand heavy services (do not auto-start at boot; socket-activated or manual start)
+      "waydroid-container".wantedBy = lib.mkForce [];
+      "libvirtd".wantedBy = lib.mkForce [];
+      "cloudflare-warp".wantedBy = lib.mkForce [];
+      "cups".wantedBy = lib.mkForce [];
     };
+
+  systemd.user.services."opentabletdriver".wantedBy = lib.mkForce [];
+
+  # Compressed in-RAM swap (ZRAM) + tuned swappiness to reduce NVMe swap thrashing
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+    priority = 100;
+  };
+  boot.kernel.sysctl = {
+    "vm.swappiness" = lib.mkForce 30;
+    "vm.page-cluster" = 0;
+  };
 
   services.displayManager.cosmic-greeter.enable = false;
   # environment.sessionVariables.COSMIC_DATA_CONTROL_ENABLED = 1;

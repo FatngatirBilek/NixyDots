@@ -254,11 +254,11 @@ in {
       };
 
       cursor = {
-        theme = "capitaine-cursors";
+        theme = "Bibata-Modern-Ice";
         size = 24;
       };
 
-      outputs."eDP-1".scale = 1.25;
+      outputs."eDP-1".scale = 1;
 
       spawn-at-startup = [
         {sh = "${pkgs.dbus}/bin/dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE";}
@@ -274,8 +274,8 @@ in {
           natural-scroll = true;
         };
         mouse = {
-          accel-profile = "flat";
-          accel-speed = -0.5;
+          accel-profile = "adaptive";
+          accel-speed = 0.2;
         };
         workspace-auto-back-and-forth = true;
       };
@@ -495,20 +495,20 @@ in {
         "Mod+Up".action.focus-window-or-workspace-up = [];
         "Mod+Down".action.focus-window-or-workspace-down = [];
 
-        "Mod+Ctrl+Left".action.move-column-left = [];
-        "Mod+Ctrl+Right".action.move-column-right = [];
-        "Mod+Ctrl+Up".action.move-window-up-or-to-workspace-up = [];
-        "Mod+Ctrl+Down".action.move-window-down-or-to-workspace-down = [];
+        "Mod+Shift+Left".action.move-column-left = [];
+        "Mod+Shift+Right".action.move-column-right = [];
+        "Mod+Shift+Up".action.move-window-up-or-to-workspace-up = [];
+        "Mod+Shift+Down".action.move-window-down-or-to-workspace-down = [];
 
         "Mod+Home".action.focus-column-first = [];
         "Mod+End".action.focus-column-last = [];
-        "Mod+Ctrl+Home".action.move-column-to-first = [];
-        "Mod+Ctrl+End".action.move-column-to-last = [];
+        "Mod+Shift+Home".action.move-column-to-first = [];
+        "Mod+Shift+End".action.move-column-to-last = [];
 
-        "Mod+Shift+Left".action.focus-monitor-left = [];
-        "Mod+Shift+Right".action.focus-monitor-right = [];
-        "Mod+Shift+Up".action.focus-monitor-up = [];
-        "Mod+Shift+Down".action.focus-monitor-down = [];
+        "Mod+Ctrl+Left".action.focus-monitor-left = [];
+        "Mod+Ctrl+Right".action.focus-monitor-right = [];
+        "Mod+Ctrl+Up".action.focus-monitor-up = [];
+        "Mod+Ctrl+Down".action.focus-monitor-down = [];
 
         "Mod+Shift+Ctrl+Left".action.move-column-to-monitor-left = [];
         "Mod+Shift+Ctrl+Right".action.move-column-to-monitor-right = [];
@@ -524,24 +524,19 @@ in {
           cooldown-ms = 10;
           action.focus-workspace-up = [];
         };
-        "Mod+Ctrl+WheelScrollDown" = {
+        "Mod+Shift+WheelScrollDown" = {
           cooldown-ms = 10;
           action.move-column-to-workspace-down = [];
         };
-        "Mod+Ctrl+WheelScrollUp" = {
+        "Mod+Shift+WheelScrollUp" = {
           cooldown-ms = 10;
           action.move-column-to-workspace-up = [];
         };
 
         "Mod+WheelScrollRight".action.focus-column-right = [];
         "Mod+WheelScrollLeft".action.focus-column-left = [];
-        "Mod+Ctrl+WheelScrollRight".action.move-column-right = [];
-        "Mod+Ctrl+WheelScrollLeft".action.move-column-left = [];
-
-        "Mod+Shift+WheelScrollDown".action.focus-column-right = [];
-        "Mod+Shift+WheelScrollUp".action.focus-column-left = [];
-        "Mod+Ctrl+Shift+WheelScrollDown".action.move-column-right = [];
-        "Mod+Ctrl+Shift+WheelScrollUp".action.move-column-left = [];
+        "Mod+Shift+WheelScrollRight".action.move-column-right = [];
+        "Mod+Shift+WheelScrollLeft".action.move-column-left = [];
 
         "Mod+1".action.focus-workspace = 1;
         "Mod+2".action.focus-workspace = 2;
@@ -553,20 +548,20 @@ in {
         "Mod+8".action.focus-workspace = 8;
         "Mod+9".action.focus-workspace = 9;
 
-        "Mod+Ctrl+1".action.move-column-to-workspace = 1;
-        "Mod+Ctrl+2".action.move-column-to-workspace = 2;
-        "Mod+Ctrl+3".action.move-column-to-workspace = 3;
-        "Mod+Ctrl+4".action.move-column-to-workspace = 4;
-        "Mod+Ctrl+5".action.move-column-to-workspace = 5;
-        "Mod+Ctrl+6".action.move-column-to-workspace = 6;
-        "Mod+Ctrl+7".action.move-column-to-workspace = 7;
-        "Mod+Ctrl+8".action.move-column-to-workspace = 8;
-        "Mod+Ctrl+9".action.move-column-to-workspace = 9;
+        "Mod+Shift+1".action.move-column-to-workspace = 1;
+        "Mod+Shift+2".action.move-column-to-workspace = 2;
+        "Mod+Shift+3".action.move-column-to-workspace = 3;
+        "Mod+Shift+4".action.move-column-to-workspace = 4;
+        "Mod+Shift+5".action.move-column-to-workspace = 5;
+        "Mod+Shift+6".action.move-column-to-workspace = 6;
+        "Mod+Shift+7".action.move-column-to-workspace = 7;
+        "Mod+Shift+8".action.move-column-to-workspace = 8;
+        "Mod+Shift+9".action.move-column-to-workspace = 9;
 
         "Mod+Tab".action.focus-workspace-previous = [];
 
         # Layout Controls
-        "Mod+Ctrl+F".action.expand-column-to-available-width = [];
+        "Mod+Shift+F".action.expand-column-to-available-width = [];
         "Mod+C".action.center-column = [];
         "Mod+Ctrl+C".action.center-visible-columns = [];
         "Mod+Minus".action.set-column-width = "-10%";
