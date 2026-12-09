@@ -91,11 +91,6 @@ import sys" \
     substituteInPlace shell/CardStack.qml \
       --replace-quiet "  width: 336" "  Keys.onEscapePressed: closeAll()
   width: 336"
-
-    # Fix Vicinae theme switching for Daylight (pond-daylight) and Unthemed (vicinae-dark)
-    substituteInPlace shell/settings/appearance/State.qml \
-      --replace-quiet 'const themed = ["hazel", "wisteria", "north"].includes(result.theme);' 'const themed = ["daylight", "hazel", "wisteria", "north"].includes(result.theme);' \
-      --replace-quiet 'themed ? "pond-" + result.theme : "default"' 'themed ? "pond-" + result.theme : "vicinae-dark"'
   '';
 
   postBuild = ''

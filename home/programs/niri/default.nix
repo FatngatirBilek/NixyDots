@@ -2,12 +2,13 @@
   pkgs,
   inputs,
   options,
-  lib,
-  config,
   ...
 }: let
   pondPkg = pkgs.callPackage ../../../pkgs/pond-interface.nix {
     src = inputs.pond-interface;
+  };
+  pondVicinae = inputs.pond-vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+    gcc15Stdenv = pkgs.stdenv;
   };
   qmlPath = "${pondPkg}/lib/qt-6/qml";
 
@@ -31,7 +32,7 @@ in {
   home.packages = with pkgs; [
     pondPkg
     quickshellPond
-    vicinae
+    pondVicinae
     capitaine-cursors
     ddcutil
     brightnessctl
@@ -53,6 +54,27 @@ in {
     QML2_IMPORT_PATH = qmlPath;
   };
 
+  systemd.user.services.vicinae = {
+    Unit = {
+      Description = "Vicinae Launcher Daemon";
+      Documentation = "https://docs.vicinae.com";
+      After = ["graphical-session.target"];
+      Requires = ["dbus.socket"];
+      PartOf = ["graphical-session.target"];
+    };
+    Service = {
+      Type = "simple";
+      ExecStart = "${pondVicinae}/bin/vicinae server --replace";
+      ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+      Restart = "always";
+      RestartSec = 5;
+      KillMode = "process";
+    };
+    Install = {
+      WantedBy = ["graphical-session.target"];
+    };
+  };
+
   xdg.configFile = {
     # Quickshell configuration for Pond (`qs -c pond-shell`)
     "quickshell/pond-shell".source = "${pondPkg}/share/pond-interface/shell";
@@ -61,174 +83,6 @@ in {
     "kitty/themes/default.conf".source = "${pondPkg}/share/pond-interface/config/kitty/themes/default.conf";
     "kitty/current-theme.conf".source = "${pondPkg}/share/pond-interface/config/kitty/themes/default.conf";
   };
-
-  # Custom Vicinae themes matching Pond's Appearance themes (`vicinae theme set pond-<name>`)
-  xdg.dataFile = {
-    "vicinae/themes/pond-daylight.toml".text = ''
-      [meta]
-      name = "Pond Daylight"
-      description = "Warm translucent Pond Daylight theme"
-      variant = "dark"
-      inherits = "vicinae-dark"
-
-      [colors.core]
-      accent = "#D1C9FF"
-      accent_foreground = "#1C1A0C"
-      background = "#202020"
-      foreground = "#FFFFFF"
-      secondary_background = "#292929"
-      border = "#2F2F2F"
-
-      [colors.main_window]
-      border = "#3A3A3A"
-      footer = { background = "#191A1B" }
-
-      [colors.input]
-      border = "#3A3A3A"
-      border_focus = "#D1C9FF"
-
-      [colors.list.item.selection]
-      background = "#383838"
-      foreground = "#FFFFFF"
-      secondary_background = "#383838"
-      secondary_foreground = "#D9D9D9"
-
-      [colors.grid.item]
-      background = "#292929"
-      hover = { outline = "#707070" }
-      selection = { outline = "#D1C9FF" }
-    '';
-
-    "vicinae/themes/pond-hazel.toml".text = ''
-      [meta]
-      name = "Pond Hazel"
-      description = "Warm Pond Hazel theme"
-      variant = "dark"
-      inherits = "vicinae-dark"
-
-      [colors.core]
-      accent = "#D1C9FF"
-      accent_foreground = "#1C1A0C"
-      background = "#2C271B"
-      foreground = "#FFF7E9"
-      secondary_background = "#3D3322"
-      border = "#45372B"
-
-      [colors.main_window]
-      border = "#5A4A35"
-      footer = { background = "#221B15" }
-
-      [colors.input]
-      border = "#45372B"
-      border_focus = "#D1C9FF"
-
-      [colors.list.item.selection]
-      background = "#4A3E2A"
-      foreground = "#FFF7E9"
-      secondary_background = "#4A3E2A"
-      secondary_foreground = "#FFF3E0"
-
-      [colors.grid.item]
-      background = "#3D3322"
-      hover = { outline = "#806B46" }
-      selection = { outline = "#D1C9FF" }
-    '';
-
-    "vicinae/themes/pond-wisteria.toml".text = ''
-      [meta]
-      name = "Pond Wisteria"
-      description = "Pond Wisteria theme"
-      variant = "dark"
-      inherits = "vicinae-dark"
-
-      [colors.core]
-      accent = "#D8B9FD"
-      accent_foreground = "#1B1B33"
-      background = "#1B1B33"
-      foreground = "#FFF7E9"
-      secondary_background = "#271D31"
-      border = "#453A55"
-
-      [colors.main_window]
-      border = "#453A55"
-      footer = { background = "#1D1C37" }
-
-      [colors.input]
-      border = "#453A55"
-      border_focus = "#D8B9FD"
-
-      [colors.list.item.selection]
-      background = "#3A3256"
-      foreground = "#FFF7E9"
-      secondary_background = "#3A3256"
-      secondary_foreground = "#D1C9FF"
-
-      [colors.grid.item]
-      background = "#271D31"
-      hover = { outline = "#D8B9FD" }
-      selection = { outline = "#D1C9FF" }
-    '';
-
-    "vicinae/themes/pond-north.toml".text = ''
-      [meta]
-      name = "Pond North"
-      description = "Pond North theme"
-      variant = "dark"
-      inherits = "vicinae-dark"
-
-      [colors.core]
-      accent = "#99DAEE"
-      accent_foreground = "#081015"
-      background = "#102025"
-      foreground = "#E0F1FB"
-      secondary_background = "#0F171A"
-      border = "#29383E"
-
-      [colors.main_window]
-      border = "#29383E"
-      footer = { background = "#081015" }
-
-      [colors.input]
-      border = "#29383E"
-      border_focus = "#99DAEE"
-
-      [colors.list.item.selection]
-      background = "#1E353D"
-      foreground = "#E0F1FB"
-      secondary_background = "#1E353D"
-      secondary_foreground = "#B4C7E8"
-
-      [colors.grid.item]
-      background = "#182B31"
-      hover = { outline = "#99DAEE" }
-      selection = { outline = "#D1C9FF" }
-    '';
-  };
-
-  # Configure Vicinae blur, opacity, rounding, and default Pond theme while keeping settings.json mutable
-  home.activation.pondVicinaeConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''
-        vicinae_cfg="${config.xdg.configHome}/vicinae/settings.json"
-        mkdir -p "$(dirname "$vicinae_cfg")"
-        ${pkgs.python3}/bin/python3 - "$vicinae_cfg" <<'PY'
-    import json, pathlib, re, sys
-    p = pathlib.Path(sys.argv[1])
-    raw = p.read_text() if p.exists() else "{}"
-    clean = "\n".join(line for line in raw.splitlines() if not re.match(r"^\s*//", line))
-    try:
-        data = json.loads(clean or "{}")
-    except json.JSONDecodeError:
-        data = {}
-    lw = data.setdefault("launcher_window", {})
-    lw.setdefault("opacity", 0.8)
-    lw.setdefault("material", "blur")
-    lw.setdefault("rounding", 16)
-    lw.setdefault("compact_mode", {}).setdefault("enabled", True)
-    td = data.setdefault("theme", {}).setdefault("dark", {})
-    if not td.get("name") or td.get("name") == "vicinae-dark":
-        td["name"] = "pond-daylight"
-    p.write_text(json.dumps(data, indent=2) + "\n")
-    PY
-  '';
 
   programs.kitty.extraConfig = ''
     include current-theme.conf
@@ -264,7 +118,6 @@ in {
         {sh = "${pkgs.dbus}/bin/dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE";}
         {sh = "qs -c pond-shell";}
         {command = ["python3" "${pondPkg}/share/pond-interface/shell/settings/display/control.py" "publish"];}
-        {command = ["vicinae" "server"];}
       ];
 
       input = {
