@@ -27,6 +27,7 @@ in {
         "lpadmin"
         "scanner"
         "storage"
+        "dialout"
       ];
     };
     users.${uservmtest} = {
