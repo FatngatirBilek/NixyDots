@@ -15,10 +15,6 @@
       (lib.mkIf (config.var.hostname == "nixos") [
         "acpi_backlight=video" # Laptop backlight control
         "nvidia.NVreg_EnableS0ixPowerManagement=1" # S0ix modern standby — laptop only
-        # RTD3 fine-grained power management (0x02 = fine-grained).
-        # Passed via cmdline because the NixOS nvidia module wraps the
-        # modprobe option in quotes, which breaks kernel param parsing.
-        "nvidia.NVreg_DynamicPowerManagement=0x02"
       ])
     ];
   };
@@ -41,10 +37,8 @@
       # Modesetting is required.
       modesetting.enable = true;
 
-      # Nvidia power management. Experimental, and can cause sleep/suspend to fail.
-      # Enable this if you have graphical corruption issues or application crashes after waking
-      # up from sleep. This fixes it by saving the entire VRAM memory to /tmp/ instead
-      # of just the bare essentials.
+      # Save VRAM across suspend/resume. Runtime GPU power-off is deliberately
+      # disabled in prime.nix until hybrid login stability is confirmed.
       powerManagement = {
         # Must be true when NVreg_PreserveVideoMemoryAllocations=1 is set —
         # that param requires the procfs suspend interface (nvidia-suspend.service)

@@ -41,4 +41,11 @@ in {
       options = "--delete-older-than 7d";
     };
   };
+
+  # Allow root (e.g. Rikka's system rebuilds / sudo nixos-rebuild) to evaluate
+  # the user-owned flake git repository without libgit2 ownership errors.
+  programs.git = {
+    enable = true;
+    config.safe.directory = config.var.configDirectory;
+  };
 }

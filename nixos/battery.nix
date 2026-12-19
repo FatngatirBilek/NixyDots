@@ -9,9 +9,8 @@ in
   lib.mkIf isLaptop {
     # ─── Kernel power-saving parameters ──────────────────────────────────────
     boot.kernelParams = [
-      # Enable ASPM (Active State Power Management) — lets PCIe devices
-      # enter low-power states when idle. Critical for NVIDIA dGPU idle power.
-      "pcie_aspm=force"
+      # Leave PCIe ASPM to firmware. Forcing it can destabilize the
+      # Intel/NVIDIA PCIe link when PRIME initializes after login.
 
       # CPU: prefer energy-efficient cores on Intel hybrid CPUs
       # (12th gen+ Alder/Raptor Lake P/H series)
@@ -91,14 +90,11 @@ in
 
         USB_AUTOSUSPEND = 0;
 
-        # ── RUNTIME_PM (generic runtime power management for PCI devices) ──
-        # This covers the NVIDIA dGPU PCI slot — enables D3 runtime suspend
-        # when NVIDIA's own fine-grained PM is active.
-        # Must be "auto" on both AC and BAT for PRIME offload + finegrained PM,
-        # otherwise TLP forces power/control=on and the dGPU can never enter D3
-        # (especially after a sleep/wake cycle).
-        RUNTIME_PM_ON_AC = "auto";
-        RUNTIME_PM_ON_BAT = "auto";
+        # Keep runtime PM conservative while PRIME hybrid mode is being used.
+        # The NVIDIA device must remain available for reliable offload and
+        # external-display initialization.
+        RUNTIME_PM_ON_AC = "on";
+        RUNTIME_PM_ON_BAT = "on";
 
         # ── Battery care (Acer uses ACPI BAT0) ──
         # Charge thresholds extend battery lifespan significantly.

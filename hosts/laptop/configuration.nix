@@ -5,6 +5,26 @@
   lib,
   ...
 }: {
+  rikka = {
+    enable = true;
+    fetch.enable = false;
+    configuration.flake = config.var.configDirectory;
+    configuration.modules = "${config.var.configDirectory}/rikka";
+  };
+
+  system.nixos = {
+    distroName = lib.mkForce "NixOS";
+    distroId = lib.mkForce "nixos";
+  };
+
+  services.displayManager.ly = {
+    enable = true;
+    settings = {
+      bigclock = "en";
+      clear_password = true;
+    };
+  };
+
   environment.systemPackages = with pkgs; [
     # Enables v4l2loopback GUI utilities.
     v4l-utils
@@ -188,6 +208,51 @@
           ExecStart = pkgs.writeShellScript "cosmic-resume-cont" ''
             # Resume every user-owned cosmic-* process that was stopped.
             ${pkgs.procps}/bin/pkill -CONT -u "${config.var.username}" -f "cosmic" || true
+          '';
+        };
+      };
+      # Compatibility layer for Rikka KMS suspend/resume race:
+      # Switching to an unused VT before suspend lets systemd-logind pause
+      # rikka-compositor cleanly before DRM master is revoked; switching back
+      # after resume (once i915/nvidia/logind have settled) avoids
+      # "failed to restore outputs: Permission denied (os error 13)".
+      "rikka-suspend-fix" = {
+        description = "Switch away from Rikka VT before suspend";
+        before = ["nvidia-suspend.service" "nvidia-hibernate.service" "systemd-suspend.service" "systemd-hibernate.service"];
+        wantedBy = ["systemd-suspend.service" "systemd-hibernate.service"];
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = pkgs.writeShellScript "rikka-suspend-vt" ''
+            rm -f /run/rikka-resume-vt
+            for sid in $(${pkgs.systemd}/bin/loginctl list-sessions --no-legend | ${pkgs.gawk}/bin/awk '{print $1}'); do
+              active="$(${pkgs.systemd}/bin/loginctl show-session "$sid" -p Active --value 2>/dev/null || true)"
+              desktop="$(${pkgs.systemd}/bin/loginctl show-session "$sid" -p Desktop --value 2>/dev/null || true)"
+              vtnr="$(${pkgs.systemd}/bin/loginctl show-session "$sid" -p VTNr --value 2>/dev/null || true)"
+              if [ "$active" = "yes" ] && [ "$desktop" = "rikka" ] && [ -n "$vtnr" ] && [ "$vtnr" -gt 0 ] 2>/dev/null; then
+                echo "$vtnr" > /run/rikka-resume-vt
+                ${pkgs.kbd}/bin/chvt 6
+                sleep 0.5
+                break
+              fi
+            done
+          '';
+        };
+      };
+      "rikka-resume-fix" = {
+        description = "Switch back to Rikka VT after resume";
+        after = ["systemd-suspend.service" "systemd-hibernate.service" "nvidia-resume.service" "nvidia-hibernate.service"];
+        wantedBy = ["systemd-suspend.service" "systemd-hibernate.service"];
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = pkgs.writeShellScript "rikka-resume-vt" ''
+            if [ -r /run/rikka-resume-vt ]; then
+              vtnr="$(cat /run/rikka-resume-vt)"
+              rm -f /run/rikka-resume-vt
+              if [ -n "$vtnr" ] && [ "$vtnr" -gt 0 ] 2>/dev/null; then
+                sleep 1
+                ${pkgs.kbd}/bin/chvt "$vtnr"
+              fi
+            fi
           '';
         };
       };

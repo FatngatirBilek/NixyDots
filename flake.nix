@@ -5,6 +5,7 @@
   '';
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    rikka.url = "github:project-rikka/rikka";
     chaotic = {
       url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -95,6 +96,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # NixithOS pins its own compatible nixpkgs; do not make it follow main nixpkgs.
+    nixithos = {
+      url = "github:YoungEscapist/nixithos";
+    };
+
     pond-vicinae = {
       url = "github:bflycomputer/vicinae";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -129,6 +135,8 @@
             _module.args = {inherit inputs;};
           }
           chaotic.nixosModules.default
+          inputs.rikka.nixosModules.default
+          ./rikka
           inputs.nixos-hardware.nixosModules.omen-16-n0005ne
           inputs.home-manager.nixosModules.home-manager
           inputs.lanzaboote.nixosModules.lanzaboote
@@ -137,6 +145,44 @@
           inputs.linux-sense.nixosModules.default
           inputs.niri.nixosModules.niri
           ./hosts/laptop/configuration.nix
+        ];
+      };
+
+      # Experimental NixithOS target. Do not switch this configuration directly.
+      nixith-test = inputs.nixithos.lib.system {
+        system = "x86_64-linux";
+        specialArgs = {inherit inputs;};
+        modules = [
+          ({
+            config,
+            pkgs,
+            lib,
+            ...
+          }: {
+            _module.args = {inherit inputs;};
+
+            imports = [
+              ./hosts/laptop/hardware-configuration.nix
+              ./hosts/laptop/variables.nix
+
+              ./nixos/audio.nix
+              ./nixos/bluetooth.nix
+              ./nixos/fonts.nix
+              ./nixos/network-manager.nix
+              ./nixos/nix.nix
+              ./nixos/timezone.nix
+              ./nixos/users.nix
+              ./nixos/utils.nix
+              ./nixos/variables-config.nix
+            ];
+
+            nixpkgs.config.allowUnfree = true;
+
+            # Bootloader for the NixithOS experiment; init remains non-systemd.
+            boot.loader.systemd-boot.enable = true;
+            boot.loader.efi.canTouchEfiVariables = true;
+            system.stateVersion = "24.05";
+          })
         ];
       };
 

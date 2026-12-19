@@ -47,7 +47,10 @@ in {
     #   xkb.variant = "";
     # };
 
-    gnome.gnome-keyring.enable = true;
+    # Rikka ships its own Secret Service provider (rikka-keyring with
+    # os.rikka.Keyring1). Running gnome-keyring alongside it steals
+    # org.freedesktop.secrets via PAM and breaks Rikka's keyring integration.
+    gnome.gnome-keyring.enable = lib.mkForce (!(config.rikka.enable or false));
 
     psd = {
       enable = true;
@@ -79,7 +82,7 @@ in {
     };
   };
 
-  console.keyMap = keyboardLayout;
+  console.keyMap = lib.mkIf (!config.console.useXkbConfig) keyboardLayout;
 
   environment.variables = {
     XDG_DATA_HOME = "$HOME/.local/share";
@@ -214,4 +217,22 @@ in {
     libgbm
     expat
   ];
+
+  # Keep gnome-keyring available for Hyprland/Niri sessions without running
+  # it via PAM or D-Bus activation inside Rikka (where rikka-keyring owns
+  # org.freedesktop.secrets).
+  systemd.user.services.gnome-keyring = lib.mkIf (config.rikka.enable or false) {
+    description = "GNOME Keyring daemon (non-Rikka sessions)";
+    wantedBy = ["graphical-session.target"];
+    partOf = ["graphical-session.target"];
+    after = ["graphical-session-pre.target"];
+    unitConfig.ConditionEnvironment = [
+      "|XDG_CURRENT_DESKTOP=Hyprland"
+      "|XDG_CURRENT_DESKTOP=niri"
+    ];
+    serviceConfig = {
+      ExecStart = "${pkgs.gnome-keyring}/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets,ssh";
+      Restart = "on-failure";
+    };
+  };
 }

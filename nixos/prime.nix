@@ -33,11 +33,8 @@
     };
   };
 
-  # Custom nvidia-offload wrapper:
-  #   1. Sets the standard PRIME render offload env vars
-  #   2. Unsets __EGL_VENDOR_LIBRARY_FILENAMES so GLVND enumerates all EGL
-  #      ICDs (including libEGL_nvidia.so) for the launched app — necessary
-  #      because we restrict the Hyprland session to Mesa-only EGL globally.
+  # Keep an explicit offload helper for applications that should render on the
+  # NVIDIA GPU. This is not used to launch the Rikka compositor itself.
   environment.systemPackages = [
     (pkgs.writeShellScriptBin "nvidia-offload" ''
       export __NV_PRIME_RENDER_OFFLOAD=1
@@ -49,4 +46,33 @@
       exec "$@"
     '')
   ];
+
+  # Compatibility layer for Rikka on Intel + NVIDIA hybrid (PRIME) laptops:
+  # In hybrid mode, rikka-compositor renders on the Intel iGPU (primary display),
+  # while rikka-shell enumerates all Vulkan ICDs and picks the NVIDIA dGPU
+  # (DISCRETE_GPU > INTEGRATED_GPU), failing to export compatible dmabufs
+  # ("compositor accepts no buffer format this GPU can export").
+  # Narrowing VK_DRIVER_FILES to Intel at Rikka session login keeps compositor and
+  # shell on the same iGPU, leaves discrete-only boots (no 0x8086 DRM node)
+  # untouched, and still allows per-app dGPU rendering via nvidia-offload.
+  environment.loginShellInit = ''
+    if [ -z "''${VK_DRIVER_FILES:-}" ] && { [ "''${XDG_SESSION_DESKTOP:-}" = "rikka" ] || [ "''${XDG_CURRENT_DESKTOP:-}" = "rikka" ]; }; then
+      _rikka_drm_vendors=""
+      for _rikka_drm_card in /sys/class/drm/card0 /sys/class/drm/card1 /sys/class/drm/card2 /sys/class/drm/card3; do
+        if [ -r "$_rikka_drm_card/device/vendor" ]; then
+          _rikka_drm_vendors="$_rikka_drm_vendors $(cat "$_rikka_drm_card/device/vendor" 2>/dev/null || true)"
+        fi
+      done
+      case "$_rikka_drm_vendors" in
+        *0x8086*)
+          case "$_rikka_drm_vendors" in
+            *0x10de*)
+              export VK_DRIVER_FILES="/run/opengl-driver/share/vulkan/icd.d/intel_icd.x86_64.json"
+              ;;
+          esac
+          ;;
+      esac
+      unset _rikka_drm_vendors _rikka_drm_card
+    fi
+  '';
 }

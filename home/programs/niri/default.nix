@@ -61,6 +61,7 @@ in {
       After = ["graphical-session.target"];
       Requires = ["dbus.socket"];
       PartOf = ["graphical-session.target"];
+      ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
     };
     Service = {
       Type = "simple";
