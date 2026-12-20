@@ -48,10 +48,8 @@
   ];
 
   # Compatibility layer for Rikka on Intel + NVIDIA hybrid (PRIME) laptops:
-  # In hybrid mode, rikka-compositor renders on the Intel iGPU (primary display),
-  # while rikka-shell enumerates all Vulkan ICDs and picks the NVIDIA dGPU
-  # (DISCRETE_GPU > INTEGRATED_GPU), failing to export compatible dmabufs
-  # ("compositor accepts no buffer format this GPU can export").
+  # The NixOS module currently ships prebuilt 0.5.5 binaries from nix/dist/release.json
+  # which do not yet include upstream commit c8d76cc (main_device follow_compositor).
   # Narrowing VK_DRIVER_FILES to Intel at Rikka session login keeps compositor and
   # shell on the same iGPU, leaves discrete-only boots (no 0x8086 DRM node)
   # untouched, and still allows per-app dGPU rendering via nvidia-offload.

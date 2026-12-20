@@ -11,7 +11,7 @@
   defaultLocale = config.var.defaultLocale;
   extraLocale = config.var.extraLocale;
   autoUpgrade = config.var.autoUpgrade;
-  isLaptop = hostname == "NixOS";
+  isLaptop = hostname == "nixos" || hostname == "NixOS";
   isDesktop = hostname == "NixDesktop";
 in {
   networking.hostName = lib.mkDefault hostname;
@@ -63,7 +63,7 @@ in {
         implementation = "broker";
       }
       (lib.mkIf isLaptop {
-        packages = with pkgs; [gcr gnome-settings-daemon];
+        packages = with pkgs; [gcr_3 gnome-settings-daemon];
       })
       (lib.mkIf isDesktop {
         packages = [];
