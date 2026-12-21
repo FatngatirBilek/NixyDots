@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797664287,
-        "narHash": "sha256-I0RDYw+I8XdbOle4DrWOYZtnlDM3WGEDyEwl2FwGmtA=",
+        "lastModified": 1797794532,
+        "narHash": "sha256-hPENOGk7noiX1nF/G2NRNDRwJ5DC8BpiI7eGkkADpjw=",
         "owner": "jacopone",
         "repo": "antigravity-nix",
-        "rev": "687e190d8b35eeba4511aaffce75265866d09241",
+        "rev": "96528ada851e8534fc944cc55f23997b40bc2603",
         "type": "github"
       },
       "original": {
@@ -314,11 +314,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797701612,
-        "narHash": "sha256-vsrt3LMW0FZYh1oYJD2IWq3IHsS3ec9Js1DhaBrWd3U=",
+        "lastModified": 1797815796,
+        "narHash": "sha256-DVhh6FBWhNCP/NzgtHKktI8FXm163JDjpX1DCwShFcg=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "3c830b3ed879d0919da958ec9f3e30ab54e736bc",
+        "rev": "1292bd7ad19090ec8257dbbc5ad5eda19e065f0a",
         "type": "github"
       },
       "original": {
@@ -667,11 +667,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797738571,
-        "narHash": "sha256-3rsxf9RMT83xoTpGUaNhBeRTQ+pQWPjit889UEHBVxU=",
+        "lastModified": 1797793478,
+        "narHash": "sha256-nGXTmXryp3BAT0o1+9aIglZamMt4WvRBkyfuPrqsJdA=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "1e839fb8884973ca91afc80d9cb0f27478c8b87a",
+        "rev": "8d0b311c9200c1e0aa4df0c62c4e2a88c406c93c",
         "type": "github"
       },
       "original": {
@@ -756,11 +756,11 @@
     "pond-interface": {
       "flake": false,
       "locked": {
-        "lastModified": 1797720715,
-        "narHash": "sha256-Y+2A+8WFq38lSid1qwCVEpa3wmsEMQtUKFaw4jDx1OE=",
+        "lastModified": 1797824003,
+        "narHash": "sha256-uEQiZi5Q+3s1bEQz2gWZFut6Tb9A3q0nCGRgK/Z1gjI=",
         "owner": "bflycomputer",
         "repo": "pond-interface",
-        "rev": "1c1c4f489e28285e87d12540f65123c9e4d17cd1",
+        "rev": "c679b376dabe76e8d2d3e073b2a99cd02378132a",
         "type": "github"
       },
       "original": {
@@ -821,11 +821,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797771203,
-        "narHash": "sha256-xGH8q5lzNyBU4Ad8H0nyIHQtY29Nbhllo87dC//FNI4=",
+        "lastModified": 1797789523,
+        "narHash": "sha256-P52AltyH4R2qQdud06InPOxAUQxVzt9Y1WhjM9J+8DU=",
         "owner": "project-rikka",
         "repo": "rikka",
-        "rev": "0529d1a833ced0168d09452dcfa42a57214f90eb",
+        "rev": "0a572c9359509632de36871a7f544caf4186863f",
         "type": "github"
       },
       "original": {
