@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   ...
 }: {
   networking.networkmanager = {
@@ -15,17 +14,4 @@
   environment.systemPackages = with pkgs; [
     linux-wifi-hotspot
   ];
-
-  services.create_ap = {
-    enable = true;
-    settings = {
-      INTERNET_IFACE = "wlp0s20f3";
-      WIFI_IFACE = "wlp0s20f3";
-      SSID = "NixHotspot";
-      PASSPHRASE = "passwordkuat123";
-      FREQ_BAND = "2.4";
-    };
-  };
-
-  systemd.services.create_ap.wantedBy = lib.mkForce [];
 }
