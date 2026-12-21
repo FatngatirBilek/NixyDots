@@ -10,6 +10,7 @@
     fetch.enable = false;
     configuration.flake = config.var.configDirectory;
     configuration.modules = "${config.var.configDirectory}/rikka";
+    apps.packages.enable = true;
   };
 
   system.nixos = {

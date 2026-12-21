@@ -821,11 +821,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797789523,
-        "narHash": "sha256-P52AltyH4R2qQdud06InPOxAUQxVzt9Y1WhjM9J+8DU=",
+        "lastModified": 1797862906,
+        "narHash": "sha256-/za8quKQWJy3yS0TWuqZPqd+o21y79qUw3hxv1RxOSg=",
         "owner": "project-rikka",
         "repo": "rikka",
-        "rev": "0a572c9359509632de36871a7f544caf4186863f",
+        "rev": "62fbaf1de100b6fcafa10cbec31bb6ecebce1ef1",
         "type": "github"
       },
       "original": {
