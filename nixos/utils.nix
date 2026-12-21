@@ -135,9 +135,6 @@ in {
       php
       file-roller
     ]
-    ++ lib.optionals isLaptop [
-      xdg-desktop-portal-cosmic
-    ]
     ++ lib.optionals isDesktop [
       xdg-desktop-portal-cosmic
     ];
@@ -164,8 +161,8 @@ in {
     {enable = true;}
 
     (lib.mkIf isLaptop {
-      extraPortals = [pkgs.xdg-desktop-portal-cosmic];
-      config.common.default = ["cosmic"];
+      extraPortals = [pkgs.xdg-desktop-portal-gtk];
+      config.common.default = ["gtk"];
     })
 
     (lib.mkIf isDesktop {
