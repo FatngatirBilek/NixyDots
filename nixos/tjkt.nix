@@ -34,7 +34,6 @@
     python3
     platformio
     bruno
-    mosquitto
     arduino-ide
   ];
 

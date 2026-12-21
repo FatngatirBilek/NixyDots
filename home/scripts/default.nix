@@ -10,5 +10,6 @@
     ./system
     ./stuff
     ./cache-check
+    ./hotspot
   ];
 }
