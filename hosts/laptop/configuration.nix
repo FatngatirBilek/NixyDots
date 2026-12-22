@@ -65,6 +65,7 @@
     # ../../nixos/packettracer.nix
     ../../nixos/ollama.nix
     ../../nixos/linux-sense.nix
+    ../../nixos/mosquitto.nix
     ./hardware-configuration.nix
     ./variables.nix
   ];

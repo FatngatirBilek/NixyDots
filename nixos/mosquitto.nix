@@ -1,35 +1,25 @@
 {...}: {
   services.mosquitto = {
     enable = true;
-    # persistence sudah aktif secara default (nilai retained tersimpan di /var/lib/mosquitto)
 
     listeners = [
-      # untuk Node-RED di laptop yang sama
       {
-        address = "127.0.0.1";
-        port = 1883;
-        users.nodered = {
-          acl = ["read psu/#" "readwrite psu/set/#"];
-          passwordFile = "/var/lib/secrets/mqtt-nodered";
-        };
-      }
-      # untuk ESP32 lewat WiFi lokal (ganti dengan IP laptop)
-      {
-        address = "192.168.x.x";
-        port = 1883;
-        users.esp32 = {
-          acl = [
-            "write psu/status"
-            "write psu/state"
-            "write psu/online"
-            "read psu/set/#"
-          ];
-          passwordFile = "/var/lib/secrets/mqtt-esp32";
+        port = 1883; # tanpa "address": semua interface, dibatasi firewall di bawah
+        users = {
+          nodered = {
+            acl = ["read kamar/#"];
+            passwordFile = "/var/lib/secrets/mqtt-nodered";
+          };
+          esp8266 = {
+            acl = ["write kamar/suhu" "write kamar/online"];
+            passwordFile = "/var/lib/secrets/mqtt-esp8266";
+          };
         };
       }
     ];
   };
 
-  # buka port hanya di antarmuka WiFi
-  networking.firewall.interfaces."wlp3s0".allowedTCPPorts = [1883];
+  # hanya terbuka di hotspot. WiFi Public dan Tailscale tidak
+  networking.firewall.interfaces."ap0".allowedTCPPorts = [1883];
+  networking.firewall.interfaces."ap0".allowedUDPPorts = [53 67];
 }

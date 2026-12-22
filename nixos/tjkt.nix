@@ -35,6 +35,7 @@
     platformio
     bruno
     arduino-ide
+    mosquitto
   ];
 
   # Winbox setup
