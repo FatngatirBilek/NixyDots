@@ -554,22 +554,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-gecko": {
-      "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1754788789,
@@ -817,15 +801,14 @@
     "rikka": {
       "inputs": {
         "nixpkgs": "nixpkgs_4",
-        "nixpkgs-gecko": "nixpkgs-gecko",
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797862906,
-        "narHash": "sha256-/za8quKQWJy3yS0TWuqZPqd+o21y79qUw3hxv1RxOSg=",
+        "lastModified": 1798043694,
+        "narHash": "sha256-fHyj9n6cGb3a/rXgae7Pq7J3iHTrgnHnZ/FA7j//ufI=",
         "owner": "project-rikka",
         "repo": "rikka",
-        "rev": "62fbaf1de100b6fcafa10cbec31bb6ecebce1ef1",
+        "rev": "5af27169ef83c9eb6fdd692848bedea97e15160c",
         "type": "github"
       },
       "original": {
