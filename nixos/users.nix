@@ -26,6 +26,7 @@ in {
         "lp"
         "lpadmin"
         "scanner"
+        "wireshark"
         "storage"
         "dialout"
       ];

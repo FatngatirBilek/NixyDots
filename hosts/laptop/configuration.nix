@@ -69,15 +69,19 @@
     ./hardware-configuration.nix
     ./variables.nix
   ];
-  security.wrappers.ubridge = {
-    # something for gns3
-    source = "${pkgs.ubridge}/bin/ubridge";
-    capabilities = "cap_net_admin,cap_net_raw=ep";
-    owner = "root";
-    group = "ubridge";
-    permissions = "u+rx,g+rx,o+rx";
+  # security.wrappers.ubridge = {
+  #   # something for gns3
+  #   source = "${pkgs.ubridge}/bin/ubridge";
+  #   capabilities = "cap_net_admin,cap_net_raw=ep";
+  #   owner = "root";
+  #   group = "ubridge";
+  #   permissions = "u+rx,g+rx,o+rx";
+  # };
+  # users.groups.ubridge = {};
+  services.gns3-server = {
+    enable = true;
+    ubridge.enable = true;
   };
-  users.groups.ubridge = {};
   time.hardwareClockInLocalTime = true;
   # nixpkgs.overlays = [
   #   # temporary fix for broken symlinks

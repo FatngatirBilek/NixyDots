@@ -2,8 +2,7 @@
   environment.systemPackages = with pkgs; [
     eww
     nixd
-    #gns3-gui
-    #gns3-server
+    gns3-gui
     bun
     fnm
     distrobox
@@ -55,5 +54,9 @@
         to = 50000;
       }
     ];
+  };
+  programs.wireshark = {
+    enable = true;
+    package = pkgs.wireshark;
   };
 }
